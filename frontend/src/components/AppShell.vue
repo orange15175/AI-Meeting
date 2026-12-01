@@ -11,10 +11,15 @@ const navItems = [
   { path: "/", label: "工作台", icon: "HomeFilled" },
   { path: "/interview/new", label: "新建面试", icon: "EditPen" },
   { path: "/interview/records", label: "面试记录", icon: "Tickets" },
+  { path: "/practice/banks", label: "刷题中心", icon: "Notebook" },
   { path: "/chat", label: "AI 聊天", icon: "ChatDotRound" },
 ];
 
 const activePath = computed(() => route.path);
+
+// 刷题中心的题库详情、刷题页、错题本都属于「刷题中心」，用前缀匹配保证侧栏高亮不丢。
+const isActive = (path: string) =>
+  path === "/" ? activePath.value === "/" : activePath.value.startsWith(path);
 
 const handleLogout = async () => {
   await auth.logout();
@@ -35,7 +40,7 @@ const handleLogout = async () => {
           :key="item.path"
           :to="item.path"
           class="nav-item"
-          :class="{ active: activePath === item.path }"
+          :class="{ active: isActive(item.path) }"
         >
           <el-icon><component :is="item.icon" /></el-icon>
           <span>{{ item.label }}</span>

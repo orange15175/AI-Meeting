@@ -3,7 +3,9 @@ import type { Component } from "vue";
 import { createPinia } from "pinia";
 import "element-plus/dist/index.css";
 import {
+  ElAlert,
   ElButton,
+  ElDialog,
   ElDropdown,
   ElDropdownItem,
   ElDropdownMenu,
@@ -12,7 +14,12 @@ import {
   ElFormItem,
   ElIcon,
   ElInput,
+  ElOption,
   ElPagination,
+  ElProgress,
+  ElRadio,
+  ElRadioGroup,
+  ElSelect,
   ElTabPane,
   ElTable,
   ElTableColumn,
@@ -22,12 +29,16 @@ import {
 } from "element-plus";
 import {
   ArrowDown,
+  ArrowLeft,
   ChatDotRound,
   Delete,
   EditPen,
   HomeFilled,
   Loading,
+  Notebook,
   Plus,
+  Reading,
+  Search,
   Tickets,
   UploadFilled,
   User,
@@ -44,7 +55,9 @@ app.use(router);
 // 按需注册：只挂载模板实际使用的 Element Plus 组件，
 // 避免 app.use(ElementPlus) 把整套组件打进主包。
 const components: Record<string, Component> = {
+  ElAlert,
   ElButton,
+  ElDialog,
   ElDropdown,
   ElDropdownItem,
   ElDropdownMenu,
@@ -53,7 +66,12 @@ const components: Record<string, Component> = {
   ElFormItem,
   ElIcon,
   ElInput,
+  ElOption,
   ElPagination,
+  ElProgress,
+  ElRadio,
+  ElRadioGroup,
+  ElSelect,
   ElTabPane,
   ElTable,
   ElTableColumn,
@@ -66,15 +84,19 @@ for (const [name, component] of Object.entries(components)) {
 }
 
 // 侧栏导航用字符串 :is 动态解析，因此图标仍需全局注册；
-// 但只注册实际用到的 10 个，不再整包引入。
+// 但只注册实际用到的图标，不再整包引入。
 const icons = {
   ArrowDown,
+  ArrowLeft,
   ChatDotRound,
   Delete,
   EditPen,
   HomeFilled,
   Loading,
+  Notebook,
   Plus,
+  Reading,
+  Search,
   Tickets,
   UploadFilled,
   User,

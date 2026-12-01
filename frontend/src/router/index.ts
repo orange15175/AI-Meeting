@@ -52,6 +52,36 @@ const routes: RouteRecordRaw[] = [
     component: () => import("@/views/ChatView.vue"),
     meta: { title: "AI 聊天" },
   },
+  // 【刷题中心】我的题库 → 题库详情 → 刷题页；错题本是独立入口。
+  // 进度由后端 practice_progress 保存，刷新 / 重进刷题页都会回到未完成位置。
+  {
+    path: "/practice",
+    redirect: "/practice/banks",
+  },
+  {
+    path: "/practice/banks",
+    name: "practice-banks",
+    component: () => import("@/views/QuestionBankListView.vue"),
+    meta: { title: "刷题中心" },
+  },
+  {
+    path: "/practice/banks/:bankId",
+    name: "practice-bank-detail",
+    component: () => import("@/views/QuestionBankDetailView.vue"),
+    meta: { title: "题库详情" },
+  },
+  {
+    path: "/practice/room",
+    name: "practice-room",
+    component: () => import("@/views/PracticeView.vue"),
+    meta: { title: "刷题" },
+  },
+  {
+    path: "/practice/wrong",
+    name: "practice-wrong",
+    component: () => import("@/views/WrongBookView.vue"),
+    meta: { title: "错题本" },
+  },
   {
     path: "/:pathMatch(.*)*",
     redirect: "/",
