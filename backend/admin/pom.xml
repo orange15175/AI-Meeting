@@ -69,6 +69,14 @@
             <version>3.0.5</version>
         </dependency>
 
+        <!-- 个人题库 Excel 导入：读写 .xlsx/.xls，模板生成也复用同一套 POI。
+             版本与本地仓库中已有依赖保持一致，避免为了一个导入功能引入额外的传递依赖。 -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>4.1.2</version>
+        </dependency>
+
         <dependency>
             <groupId>com.baomidou</groupId>
             <artifactId>mybatis-plus-spring-boot3-starter</artifactId>

@@ -20,12 +20,14 @@ services:
       # interview_record/t_user），02 建重构后 6 张核心表（interview_session/material/
       # question_item/answer_submission、ai_conversation/ai_message）。
       # 03~05 为对应的种子数据，必须排在 DDL 之后。
+      # 06 为刷题中心（个人题库/题目/掌握数据/未完成进度）DDL。
       # 注意：旧全量 docs/legacy/sql/table.sql 含已退役的 agent_*/ai_message_media 表，仅作历史归档，不用于新库初始化。
       - ./admin/src/main/resources/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
       - ./admin/src/main/resources/sql/interview_core.sql:/docker-entrypoint-initdb.d/02-interview-core.sql:ro
       - ./admin/src/main/resources/sql/admin_permission.sql:/docker-entrypoint-initdb.d/03-admin_permission.sql:ro
       - ./admin/src/main/resources/sql/ai_properties.sql:/docker-entrypoint-initdb.d/04-ai_properties.sql:ro
       - ./admin/src/main/resources/sql/t_user.sql:/docker-entrypoint-initdb.d/05-t_user.sql:ro
+      - ./admin/src/main/resources/sql/question_bank.sql:/docker-entrypoint-initdb.d/06-question_bank.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h localhost -p${MYSQL_PASSWORD:-123456}"]
       interval: 15s
